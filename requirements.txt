@@ -1,0 +1,6 @@
+﻿# Installs this local project plus development tools.
+# Run from this folder:
+# C:\Users\hi\Documents\Casestudy_Microgcc\2026-05-06\https-docs-google-com-spreadsheets-d
+-e ".[dev]"
+
+

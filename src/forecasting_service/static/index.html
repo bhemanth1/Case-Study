@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>State Sales Forecasting</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Forecasting Service</p>
+        <h1>State Sales Forecasting</h1>
+      </div>
+      <nav class="navlinks" aria-label="API links">
+        <a href="/docs" target="_blank" rel="noreferrer">Swagger</a>
+        <a href="/metrics" target="_blank" rel="noreferrer">Metrics JSON</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="status-grid" aria-label="Service summary">
+        <article class="stat">
+          <span class="stat-label">Service</span>
+          <strong id="healthStatus">Checking</strong>
+        </article>
+        <article class="stat">
+          <span class="stat-label">States</span>
+          <strong id="stateCount">--</strong>
+        </article>
+        <article class="stat">
+          <span class="stat-label">Selected Model</span>
+          <strong id="topModel">--</strong>
+        </article>
+        <article class="stat">
+          <span class="stat-label">Horizon</span>
+          <strong id="horizonText">8 weeks</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel controls">
+          <h2>Controls</h2>
+          <label for="stateSelect">State</label>
+          <select id="stateSelect"></select>
+
+          <label for="weeksInput">Forecast weeks</label>
+          <input id="weeksInput" type="number" min="1" max="26" value="8" />
+
+          <div class="button-row">
+            <button id="forecastStateBtn" type="button">Forecast State</button>
+            <button id="forecastAllBtn" type="button" class="secondary">All States</button>
+          </div>
+
+          <p id="message" class="message" role="status">Loading trained model registry.</p>
+        </aside>
+
+        <section class="panel chart-panel">
+          <div class="panel-heading">
+            <div>
+              <h2 id="chartTitle">Forecast</h2>
+              <p id="chartSubtitle">Predictions are served by the selected state model.</p>
+            </div>
+            <span id="modelBadge" class="badge">--</span>
+          </div>
+          <div id="chart" class="chart" aria-label="Forecast chart"></div>
+        </section>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Model Comparison</h2>
+            <p>Validation uses the final 8 weeks with no future leakage.</p>
+          </div>
+          <input id="tableSearch" class="search" type="search" placeholder="Filter states" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>State</th>
+                <th>Best Model</th>
+                <th>Validation RMSE</th>
+                <th>Validation MAE</th>
+                <th>MAPE</th>
+              </tr>
+            </thead>
+            <tbody id="metricsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Forecast Output</h2>
+            <p id="outputSubtitle">Latest API response formatted for review.</p>
+          </div>
+          <button id="downloadBtn" type="button" class="secondary">Download CSV</button>
+        </div>
+        <div class="table-wrap compact">
+          <table>
+            <thead>
+              <tr>
+                <th>State</th>
+                <th>Date</th>
+                <th>Prediction</th>
+                <th>Model</th>
+              </tr>
+            </thead>
+            <tbody id="forecastBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
